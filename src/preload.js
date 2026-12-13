@@ -1,0 +1,1 @@
+const{contextBridge,ipcRenderer}=require('electron');contextBridge.exposeInMainWorld('busspotte',{pick:()=>ipcRenderer.invoke('pick')});

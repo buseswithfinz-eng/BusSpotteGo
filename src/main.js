@@ -1,0 +1,6 @@
+const {app,BrowserWindow,ipcMain,dialog}=require('electron');const path=require('path'),fs=require('fs');
+function make(){const w=new BrowserWindow({width:1450,height:900,minWidth:1000,minHeight:680,backgroundColor:'#050b18',webPreferences:{preload:path.join(__dirname,'preload.js'),contextIsolation:true,nodeIntegration:false,sandbox:true}});
+if(process.platform==='win32'&&w.setContentProtection)w.setContentProtection(true);
+w.loadFile(path.join(__dirname,'index.html'))}
+app.whenReady().then(()=>{ipcMain.handle('pick',async()=>{const r=await dialog.showOpenDialog({properties:['openFile'],filters:[{name:'Images',extensions:['png','jpg','jpeg','webp']} ]});if(r.canceled)return null;const p=r.filePaths[0],ext=path.extname(p).toLowerCase(),mime=ext==='.png'?'image/png':ext==='.webp'?'image/webp':'image/jpeg';return {name:path.basename(p),data:`data:${mime};base64,${fs.readFileSync(p).toString('base64')}`}});make();app.on('activate',()=>{if(!BrowserWindow.getAllWindows().length)make()})});
+app.on('window-all-closed',()=>{if(process.platform!=='darwin')app.quit()});
