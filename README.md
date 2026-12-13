@@ -1,13 +1,9 @@
-# BusSpotte by ByteX Studios — Windows starter
-This is a functional offline desktop prototype: local photo uploads/feed, creator watermark overlays, collection view, demo badge assignment, role styles, PhotoGuard settings and a protected-content preview.
+# BusSpotte — ByteX Studios
 
-## Important limitations
-This is not yet a public social network. Posts and badge assignment are local to this PC. Online accounts, cloud photo hosting, cross-device sync, real moderation permissions and server-issued badges require a secure backend that has not yet been built.
+Offline Windows desktop prototype for bus-simulator photography, now branded with the custom BusSpotte camera-and-double-decker-bus logo in the sidebar, welcome panel, and Windows installer icon. Includes local photo posts, simulator/route/bus tags, tag filtering, likes, comments, collections, and locally saved badge/role assignments.
 
-PhotoGuard requests Electron/Windows capture exclusion for the app window where supported and discourages in-app image copying. Windows cannot guarantee blocking every screenshot, screen recorder, capture API or an external camera. The “Woah There! Screenshot Blocked.” screen is a preview; the app cannot reliably detect every screenshot attempt.
+## Build
+Requires Node.js 22+. Run `npm install`, then `npm start`. To package on Windows run `npm run dist -- --publish never`.
 
-## Build without installing Node.js on your PC
-Upload the *contents* of this folder to a GitHub repository. Go to Actions → Build BusSpotte for Windows → Run workflow. Download the `BusSpotte-Windows-Installer` artifact from the completed run, extract it and launch the `.exe`.
-
-## Optional local development
-Install Node.js LTS, then run `npm install` and `npm start` in this folder.
+## Important limits
+This version stores data on this PC only. It does not provide online accounts, cloud sync, shared feeds, or server-enforced staff permissions. Those require a hosted backend and authentication. PhotoGuard is best-effort and cannot guarantee prevention of all screenshots or recordings.
